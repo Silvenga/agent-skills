@@ -11,25 +11,25 @@ Use the Hindsight tools to persist what matters across sessions and retrieve it 
 
 Call `retain` when the user shares any of the following:
 
-- A preference, correction, or stated goal
-- A technical decision, architectural choice, or trade-off
-- A fact about their environment or project
-- An error and its resolution
+- A preference, correction, or stated goal.
+- A technical decision, architectural choice, or trade-off.
+- A fact about their environment or project.
+- An error and its resolution.
 
 Do not retain greetings, small talk, or reasoning that does not affect future behavior.
 
-Always use `retain`, not `sync_retain` as retaining can take several minutes to complete.
+Always use `retain`, not `sync_retain`, as retaining can take several minutes to complete.
 
 ## How to Retain
 
 Set these fields on every `retain`/`sync_retain` call:
 
-- **content**: The raw/verbatim conversation text of the session. Do not summarize first. Redact any sensitive information. Favor verboseness over conciseness. The more context you provide, the better the memory extraction will be.
-- **context**: A short label describing the source or situation. This label provides meaningful context for memory extraction. Keep it short, under 5 words. Examples: "architecture review for the payments service", "user preference for error handling".
-- **document_id**: A slug identifying the session (e.g., `session-payments-refactor`, `ticket-1234`). Pick this slug once within a session and reuse it on every retain in that session to prevent creating duplicate memories.
-- **update_mode**: Set to `replace` to overwrite any previous memory with the same `document_id`. Set to `append` to add to the existing memory with the same `document_id`. When updating a previously retained memory, use `replace` if the new content is a correction or replacement, and `append` if the new content is an addition. When appending, only send the new content, the new content will be appended to existing memories.
-- **tags**: See Tag Conventions below.
-- **timestamp**: Omit or set to `null`, Highsight will use the current time automatically.
+- `content`: The raw/verbatim conversation text of the session. Do not summarize first. Redact any sensitive information. Favor verboseness over conciseness. The more context you provide, the better the memory extraction will be.
+- `context`: A short label describing the source or situation. This label provides meaningful context for memory extraction. Keep it short, under 5 words. Examples: "architecture review for the payments service", "user preference for error handling".
+- `document_id`: A slug identifying the session (e.g., `session-payments-refactor`, `ticket-1234`). Pick this slug once within a session and reuse it on every retain in that session to prevent creating duplicate memories.
+- `update_mode`: Set to `replace` to overwrite any previous memory with the same `document_id`. Set to `append` to add to the existing memory with the same `document_id`. When updating a previously retained memory, use `replace` if the new content is a correction or replacement, and use `append` if the new content is an addition. When appending, only send the new content. The new content will be appended to existing memories.
+- `tags`: See Tag Conventions below.
+- `timestamp`: Omit or set to `null`. Hindsight will use the current time automatically.
 
 ## Tag Conventions
 
@@ -49,7 +49,7 @@ Call `recall` at the start of a session or when a task would benefit from past c
 
 Call `reflect` instead of `recall` when the question requires synthesizing across multiple memories into a single answer. Pass `response_schema` when structured output is needed.
 
-Favor `reflect` unless you are looking for a simple fact.
+Favor `reflect` unless looking for a simple fact.
 
 ## How to Recall
 
@@ -59,7 +59,7 @@ Favor `reflect` unless you are looking for a simple fact.
 
 ## Correcting Memories
 
-In some cases, an old memory was incorrectly retained or has become stable. When the user corrects or contradicts something previously stated, you must update/retire the memory to reflect the new information.
+In some cases, an old memory was incorrectly retained or has become stale. When the user corrects or contradicts something previously stated, you must update/retire the memory to reflect the new information.
 
 When correcting, decide whether the memory should be retired/deleted or updated with correct information.
 
@@ -72,10 +72,10 @@ Call `recall` or `reflect` at the start of a turn when a task would benefit from
 
 ## Gotchas
 
-- **Do not retain then recall in the same turn.** Retained memories are not indexed yet. The recall will not find them.
-- **Do not use random UUIDs for document_id.** Reuse the same slug when re-retaining the same conversation. Random IDs create duplicate documents.
-- **Always set the context field.** Without it, extraction quality drops significantly.
-- **Use tags for filtering, not metadata.** Metadata is not filterable at recall time.
-- **Do not pre-summarize content before retaining.** Pass the raw conversation text. Summaries lose entity relationships and temporal markers.
-- **Do not use budget="high" by default.** Use `mid`. Use `low` for simple lookups.
-- **Invalidate stale memories when they change.** A corrected fact and its old version rank equally in retrieval. Retire the old one.
+- Do not retain then recall in the same turn. Retained memories are not indexed yet. The recall will not find them.
+- Do not use random UUIDs for `document_id`. Reuse the same slug when re-retaining the same conversation. Random IDs create duplicate documents.
+- Always set the `context` field. Without it, extraction quality drops significantly.
+- Use tags for filtering, not metadata. Metadata is not filterable at recall time.
+- Do not pre-summarize `content` before retaining. Pass the raw conversation text. Summaries lose entity relationships and temporal markers.
+- Do not use `budget="high"` by default. Use `mid`. Use `low` for simple lookups.
+- Invalidate stale memories when they change. A corrected fact and its old version rank equally in retrieval. Retire the old one.

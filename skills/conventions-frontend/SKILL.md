@@ -7,9 +7,9 @@ description: Load when coding the web frontend (TS/React/TailwindCSS).
 
 ## TypeScript
 
-- Never use `any` - use `unknown` with type narrowing
+- Never use `any` - use `unknown` with type narrowing.
 - Favor TypeScript types over interfaces, unless extending is needed.
-- Use named exports, avoid default exports. Only export functions/types that are referenced by another file (e.g., don't export `type ButtonProps` unless another file actually needs to reference it - private by default)
+- Use named exports, avoid default exports. Only export functions/types that are referenced by another file (e.g., don't export `type ButtonProps` unless another file actually needs to reference it - private by default).
 
 ## Libraries
 
@@ -24,8 +24,6 @@ description: Load when coding the web frontend (TS/React/TailwindCSS).
 - Zod for schema validation.
 - TanStack Query + @hey-api for API interactions. OpenAPI specs will be provided.
 - Use the latest versions of libraries when adding libraries to the project.
-
-When adding libraries to the project, find and use the latest version of the package.
 
 ## React
 
@@ -67,12 +65,12 @@ src/
 
 ## Naming
 
-- Components: `PascalCase.tsx`
-- Hooks: `useUser.ts`
-- Utilities/API: `kebab-case.ts`
-- Booleans: `isLoading`, `hasError`, `canSubmit`
-- Event handlers: `onSubmit`, `handleClick`
-- Constants: `UPPER_SNAKE_CASE`
+- Components: `PascalCase.tsx`.
+- Hooks: `useUser.ts`.
+- Utilities/API: `kebab-case.ts`.
+- Booleans: `isLoading`, `hasError`, `canSubmit`.
+- Event handlers: `onSubmit`, `handleClick`.
+- Constants: `UPPER_SNAKE_CASE`.
 
 ## Testing
 
@@ -81,7 +79,7 @@ src/
 - Use the format `<filename>.test.<ext>` for test file names.
 - Mock APIs with MSW v2.
 - Use React Testing Library 16+ for testing components.
-- Test Behavior, not Implementation.
+- Test behavior, not implementation.
 - Use `When then should` style for test descriptions, e.g., `When the user clicks the button, then the modal should open`.
 
 ## Setup
@@ -124,7 +122,7 @@ The project.json scripts:
 
 The oxlint configuration (`oxlint.config.ts`):
 
-```js
+```ts
 import { defineConfig } from "oxlint";
 
 export default defineConfig({
@@ -147,9 +145,9 @@ export default defineConfig({
 });
 ```
 
-The oxcfmt configuration (`oxfmt.config.ts`):
+The oxfmt configuration (`oxfmt.config.ts`):
 
-```js
+```ts
 import { defineConfig } from "oxfmt";
 
 export default defineConfig({
