@@ -7,9 +7,7 @@ description: Load when coding the web frontend (TS/React/TailwindCSS).
 
 ## TypeScript
 
-- Never use `any` - use `unknown` with type narrowing.
-- Favor TypeScript types over interfaces, unless extending is needed.
-- Use named exports, avoid default exports. Only export functions/types that are referenced by another file (e.g., don't export `type ButtonProps` unless another file actually needs to reference it - private by default).
+- Load `conventions-typescript` for TypeScript conventions.
 
 ## Libraries
 
@@ -62,15 +60,6 @@ src/
 - One exported function per file.
 - Never use index barrel files, e.g., `index.ts`.
 - For frontend projects, the entrypoint should be `index.html`.
-
-## Naming
-
-- Components: `PascalCase.tsx`.
-- Hooks: `useUser.ts`.
-- Utilities/API: `kebab-case.ts`.
-- Booleans: `isLoading`, `hasError`, `canSubmit`.
-- Event handlers: `onSubmit`, `handleClick`.
-- Constants: `UPPER_SNAKE_CASE`.
 
 ## Testing
 
