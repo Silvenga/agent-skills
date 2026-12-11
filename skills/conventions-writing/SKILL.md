@@ -29,7 +29,7 @@ The available punctuation, in order of complexity:
 
 Use the Oxford comma in lists of three or more items (e.g., `a, b, and c`).
 
-Break independent clauses into separate sentences rather than joining them with a comma. Avoid semicolons (`;`).
+Break independent clauses into separate sentences rather than joining them with a comma. Avoid semicolons (`;`), use a comma or separate sentences instead.
 
 ## Register
 
@@ -74,7 +74,7 @@ Use bold labels for longer lists (8 or more items) where the reader needs to sca
 
 Label code blocks by language or context (`bash`, `output`, `ini`, `text`).
 
-Always introduce a code block with a short sentence. Never drop a bare code block without context.
+Always introduce a code block with a short sentence. Avoid dropping a bare code block without context.
 
     The output looks something like this:
 
