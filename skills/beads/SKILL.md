@@ -14,7 +14,7 @@ Run `bd prime` and read the output fully. If `bd` is not accessible, stop and te
 
 ## Working with Beads
 
-Beads are both a record of work that needs to be completed and a record of work that has completed, along with the decisions that lead to that work.
+Beads are both a record of work that needs to be completed and a record of work that has completed, along with the decisions that lead to that work. Keep Beads efficient, avoiding bloating Beads with information that doesn't help future work.
 
 Use Beads for:
 
@@ -32,3 +32,4 @@ Update Beads when:
 - Do not use `bd edit` as this is interactive. Favor `bd update` instead.
 - Do not auto-close tasks unless the work is actually complete.
 - When invoking Beads, use the `--json` flag.
+- Do not include absolute paths in Beads e.g., `/tmp` paths, as Beads may not execute on the same machine.
