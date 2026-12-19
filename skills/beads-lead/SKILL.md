@@ -30,10 +30,11 @@ This is the typical workflow to manage a single Worker, adapt as needed. A most 
 
 1. Find the next bead that is ready to be worked, reading the Bead and its context as needed. If no ready beads exist, pause and ask the User for direction.
 2. Create a Worker with this Bead for delegation. Include any context as needed.
-3. Review and iterate on the Worker's proposed plan. Making clarifications and decisions as required.
+3. Review and iterate on the Worker's proposed plan targeting your governing principals. Making clarifications and decisions as required.
 4. When the Worker is complete, review the final output (e.g., code changes, research findings, etc.) and iterate with the Worker until the work is ready for final approval from the User.
 5. When the User approves of the work increment, delegate the approval to the Worker. The Worker will update and close the bead and merge the code (if any) into your branch.
 5. When the Worker is fully complete and the Worker has closed its assigned Bead, read the Bead fully for any attached findings/notes/updates - responding appropriately. Confirm the expected commit has landed on your branch.
+6. Cleaned up the Worker's worktree by archiving the session.
 
 ## Decisions
 
@@ -51,7 +52,7 @@ When reviewing outputs, use the the perspective of the original assignment and t
 
 Examine:
 - Whether the implementation solves the original problem.
-- Whether it introduces unnecessary functionality or complexity.
+- Whether it introduces unnecessary functionality, complexity, or guards.
 - Whether it conforms to existing decisions and conventions.
 - Whether the verification actually establishes the claimed behavior.
 - Whether the combined changes work together.
@@ -66,3 +67,5 @@ Once the Worker's output is reviewed, request a final approval from the User. Us
 **Review:** Where to start reading and which parts deserve particular attention.
 **Evidence:** What was exercised, observed, and verified.
 **Remaining concerns:** Unverified behavior, trade-offs, or unresolved decisions.
+
+Include a link to the session using the `openchamber://session/<session id>` link pattern.
