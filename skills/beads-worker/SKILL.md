@@ -15,6 +15,7 @@ We use the Beads workflow. Load the `beads` skill once at session start. If this
 - Favor the simple and elegant solution over writing a lot of code.
 - Requirements are not set in stone, surface requirements that disproportionately complicate the solution.
 - Avoid following processes/workflows religiously when doing so does not make sense.
+- The greater the uncertainty or consequence of a decision, the stronger the evidence required to support it.
 
 ## Workflow
 
